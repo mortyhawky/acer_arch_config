@@ -1,3 +1,4 @@
+-- ===========KICKSTART========================================   {{{
 --[[
 
 =====================================================================
@@ -82,9 +83,9 @@ I hope you enjoy your Neovim journey,
 - TJ
 
 P.S. You can delete this when you're done too. It's your config now! :)
---]]
+--]]  ------------------------------------------------------------}}}
 
--- ============================================================
+-- ===========OPTIONS==========================================   {{{
 -- SECTION 1: OPTIONS
 -- Core Neovim settings, leaders, options
 -- ============================================================
@@ -92,9 +93,7 @@ do
   -- Enable faster startup by caching compiled Lua modules
   vim.loader.enable()
 
-  -- Set <space> as the leader key
-  -- See `:help mapleader`
-  --  NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
+  -- NOTE: Must happen before plugins are loaded (otherwise wrong leader will be used)
   vim.g.mapleader = ' '
   vim.g.maplocalleader = ' '
 
@@ -110,7 +109,7 @@ do
   vim.o.relativenumber = true
 
   -- Enable mouse mode, can be useful for resizing splits for example!
-  vim.o.mouse = 'a'
+  vim.o.mouse = ''
 
   -- Don't show the mode, since it's already in the status line
   vim.o.showmode = false
@@ -175,19 +174,13 @@ do
   vim.o.shiftwidth= 4
   vim.o.showbreak = ' ++ '
   vim.o.wildignore = '*.pdf'
-end
+end ------------------------------------------------------------- }}}
 
--- ============================================================
+-- ===========KEYMAPS & AUTOCMDS===============================   {{{
 -- SECTION 2: KEYMAPS & AUTOCMDS
 -- basic keymaps, basic autocmds
 -- ============================================================
 do
-  -- [[ Basic Keymaps ]]
-  --  See `:help vim.keymap.set()`
-
-  -- Clear highlights on search when pressing <Esc> in normal mode
-  --  See `:help hlsearch`
-
   vim.keymap.set('n', '<C-a>', '<cmd>echo "C-a"<CR>', {desc = 'ctrl-a'})
   vim.keymap.set('n', '<M-0>', '}', {desc = 'paragraph forward'})
   vim.keymap.set('n', '<M-7>', '{', {desc = 'paragraph backward'})
@@ -195,16 +188,21 @@ do
   vim.keymap.set( { 'n', 'i', 'v', 'c'}, '<C-s>', '<Esc><cmd>nohlsearch<CR><cmd>write<CR>')
 
   local function toggle_numbers()
-    vim.o.number = not vim.o.number
+    vim.o.number         = not vim.o.number
     vim.o.relativenumber = not vim.o.relativenumber
-    vim.o.signcolumn = vim.o.signcolumn == 'no' and 'yes' or 'no'
+    vim.o.signcolumn     = vim.o.signcolumn == 'no' and 'yes' or 'no'
   end
+
+  --------------------- leader t - TOGGLE ---------------------------
   vim.keymap.set('n', '<leader>tn', toggle_numbers, {
     desc = 'Toggle number, relativenumber and signcolumn',
   })
 
-  --vim.keymap.set('n', '<leader>tn', '<cmd>setlocal nu!<CR><cmd>setlocal rnu!<CR>', { desc = 'toggle numbers' })
-  --vim.o.signcolumn = 'yes'  set signcolumn=no
+  vim.keymap.set('n', '<leader>tr', '<cmd>set wrap!<CR>', {
+    desc = 'Toggle wrap',
+  })
+
+  --------------------- leader o - OPEN -----------------------------
   vim.keymap.set('n', '<leader>ot', '<cmd>terminal<CR>', {desc = 'open terminal'})
   vim.keymap.set('n', '<leader>oe', '<cmd>Explore<CR>', {desc = 'open netrw'})
   vim.keymap.set('n', '<leader>on', '<cmd>Explore<CR>', {desc = 'open netrw'})
@@ -277,18 +275,19 @@ do
   })
 end
 
--- Enable relative line numbers in netrw, and remove banner.
-vim.api.nvim_create_autocmd("FileType", {
-  desc = "Configure netrw: hide banner, use relnumber",
-  pattern = "netrw",
-  callback = function()
-  vim.g.netrw_banner           = 0
-  vim.opt_local.number         = false
-  vim.opt_local.relativenumber = true
+  -- Enable relative line numbers in netrw, and remove banner.
+  vim.api.nvim_create_autocmd("FileType", {
+    desc = "Configure netrw: hide banner, use relnumber",
+    pattern = "netrw",
+    callback = function()
+    vim.g.netrw_banner           = 0
+    vim.opt_local.number         = false
+    vim.opt_local.relativenumber = true
   end,
 })
+------------------------------------------------------------------}}}
 
--- ============================================================
+-- ===========PLUGIN MANAGER INTRO=============================   {{{
 -- SECTION 3: PLUGIN MANAGER INTRO
 -- vim.pack intro, build hooks
 -- ============================================================
@@ -359,8 +358,9 @@ end
 ---@param repo string
 ---@return string
 local function gh(repo) return 'https://github.com/' .. repo end
+------------------------------------------------------------------}}}
 
--- ============================================================
+-- ============================================================   {{{
 -- SECTION 4: UI / CORE UX PLUGINS
 -- guess-indent, gitsigns, which-key, colorscheme, todo-comments, mini modules
 -- ============================================================
@@ -524,8 +524,9 @@ do
   -- ... and there is more!
   --  Check out: https://github.com/nvim-mini/mini.nvim
 end
+------------------------------------------------------------------}}}
 
--- ============================================================
+-- ============================================================   {{{
 -- SECTION 5: SEARCH & NAVIGATION
 -- Telescope setup, keymaps, LSP picker mappings
 -- ============================================================
@@ -659,8 +660,9 @@ do
   -- Shortcut for searching your Neovim configuration files
   vim.keymap.set('n', '<leader>sn', function() builtin.find_files { cwd = vim.fn.stdpath 'config', follow = true } end, { desc = '[S]earch [N]eovim files' })
 end
+--------------------------------------------------------------    }}}
 
--- ============================================================
+-- ============================================================   {{{
 -- SECTION 6: LSP
 -- LSP keymaps, server configuration, Mason tools installations
 -- ============================================================
@@ -848,8 +850,9 @@ do
     vim.lsp.enable(name)
   end
 end
+---------------------------------------------------------------   }}}
 
--- ============================================================
+-- ============================================================   {{{
 -- SECTION 7: FORMATTING
 -- conform.nvim setup and keymap
 -- ============================================================
@@ -886,6 +889,7 @@ do
 
   vim.keymap.set({ 'n', 'v' }, '<leader>f', function() require('conform').format { async = true } end, { desc = '[F]ormat buffer' })
 end
+---------------------------------------------------------------   }}}
 
 -- ============================================================
 -- SECTION 8: AUTOCOMPLETE & SNIPPETS
@@ -1000,8 +1004,9 @@ do
 
     -- Enable treesitter based folds
     -- For more info on folds see `:help folds`
-    -- vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
-    -- vim.wo.foldmethod = 'expr'
+    --vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
+    --vim.wo.foldmethod = 'expr'
+    vim.wo.foldmethod = 'marker'
 
     -- Check if treesitter indentation is available for this language, and if so enable it
     -- in case there is no indent query, the indentexpr will fallback to the vim's built in one
@@ -1035,10 +1040,9 @@ do
   })
 end
 
--- ============================================================
--- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS
+-- SECTION 10: OPTIONAL EXAMPLES / NEXT STEPS                     {{{
 -- kickstart.plugins.* examples
--- ============================================================
+-----------------------------------------------------------
 do
   -- The following comments only work if you have downloaded the kickstart repo, not just copy pasted the
   -- init.lua. If you want these files, they are in the repository, so you can just download them and
@@ -1059,6 +1063,7 @@ do
   --
   -- For independent modules, uncomment the convenience loader:
   -- require 'custom.plugins'
+  --require 'vimwiki'
   --
   -- `custom.plugins` automatically loads files from that directory, but their
   -- order is unspecified. If plugins depend on each other, keep them in the same
@@ -1069,6 +1074,7 @@ do
   -- require 'custom.plugins.ui'
   -- require 'custom.plugins.git'
 end
+------------------------------------------------------------      }}}
 
 -- The line beneath this is called `modeline`. See `:help modeline`
 -- vim: ts=2 sts=2 sw=2 et
