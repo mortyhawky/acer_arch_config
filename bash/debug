@@ -67,5 +67,10 @@ if [[ "$DEBUG" == "true" ]]; then
     #neofetch
     
     printf "flags \$- = $-\n"
-    ip -c addr show wlan0 |g "inet " 
+    #ipmatch="[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\."
+    #ip -color address show wlan0 | grep --extended-regexp --only-matching --color '[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}'
+    #wlan=$(ip a | grep -Eo --color=always "wlan[0-9]{0,2}\:")
+    ip a | grep -Eo --color "[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}/24"
+   # printf "$wlan \n"
+
 fi
